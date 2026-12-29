@@ -1,5 +1,5 @@
 {
- "version": "2d1ee309dd0a",
+ "version": "bae0c0222fcc",
  "fields": {
   "index/title.txt": {
    "h": "bfcf48307970",
@@ -18,8 +18,8 @@
    "at": 1798560445
   },
   "index/body.html": {
-   "h": "189b0328a683",
-   "at": 1798560445
+   "h": "6441fdb9bd40",
+   "at": 1798560699
   },
   "index/footer.html": {
    "h": "6ce5b4667b0c",
