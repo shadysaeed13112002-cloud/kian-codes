@@ -306,6 +306,19 @@ div:has(>.gtb-header){position:sticky;top:0;z-index:50}
 .kr-menu .gtb-product p{margin:0 0 .7rem}
 .kr-menu .gtb-product-price{font-family:var(--kr-head);font-weight:700;font-size:1.3rem;color:var(--gt-brand);margin-block:auto 1rem}
 .kr-menu .gtb-product-badge{z-index:2;inset-block-start:16px;inset-inline:auto 16px;background:#fff;color:var(--kr-dark);font-weight:600;font-size:.9rem;padding:.55em 1em;border-radius:8px}
+/* why people love us: an empty title, text or icon shows a grey placeholder until it is filled */
+.kr-love{background:#fff}
+.kr-love .gtb-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(16px,2vw,26px)}
+.kr-love .gtb-card{border:1px solid var(--gt-border);border-radius:18px;box-shadow:none;padding:clamp(26px,3vw,38px);transition:transform .4s var(--kr-e),box-shadow .4s ease,border-color .3s}
+.kr-love .gtb-card:hover{transform:translateY(-6px);border-color:var(--gt-brand);box-shadow:0 26px 54px color-mix(in srgb,var(--kr-dark) 16%,transparent)}
+.kr-love .gtb-icon{width:68px;height:68px;margin:0 0 1.2rem;border-radius:50%;background:var(--gt-brand);color:#fff}
+.kr-love .gtb-icon svg{width:32px;height:32px}
+.kr-love .gtb-card :is(.gtb-h3,p){margin:0}
+.kr-love .gtb-card .gtb-h3{margin-block-end:.25em}
+.kr-love .gtb-icon:empty{background:var(--gt-surface-2);border:2px dashed var(--gt-border)}
+.kr-love :is(.gtb-h3,p):empty::before{content:"";display:block;border-radius:8px;background:var(--gt-border)}
+.kr-love .gtb-h3:empty::before{height:1.1em;width:62%;margin-block-end:.7rem}
+.kr-love p:empty::before{height:2.6em;width:100%;opacity:.55}
 /* order */
 .kr-order{background:var(--kr-dark);color:#fff;overflow:clip}
 .kr-order .gtb-container{max-width:1240px}
@@ -400,7 +413,7 @@ w.addEventListener('resize',size,{passive:true});}
 function start(){
 words(d.querySelector('.kr-hero .gtb-h1'));var st=d.querySelector('.kr-story .gtb-lead'),sw=words(st);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -7% 0px'});
-[['.gtb-section-head > *',.12],['.kr-why .gtb-card',.12],['.kr-menu .gtb-product',.16],['.kr-order .gtb-form',0],['.kr-reach .gtb-contact-list li',.12],['.kr-cta .gtb-card > *',.14],['.kr-faq details',.08]].forEach(function(g){all(g[0]).forEach(function(el){var i=w.innerWidth<700?0:A.indexOf.call(el.parentNode.children,el);el.style.setProperty('--d',(i*g[1]).toFixed(2)+'s');el.classList.add('kr-r');io.observe(el);});});
+[['.gtb-section-head > *',.12],['.kr-why .gtb-card',.12],['.kr-menu .gtb-product',.16],['.kr-love .gtb-card',.16],['.kr-order .gtb-form',0],['.kr-reach .gtb-contact-list li',.12],['.kr-cta .gtb-card > *',.14],['.kr-faq details',.08]].forEach(function(g){all(g[0]).forEach(function(el){var i=w.innerWidth<700?0:A.indexOf.call(el.parentNode.children,el);el.style.setProperty('--d',(i*g[1]).toFixed(2)+'s');el.classList.add('kr-r');io.observe(el);});});
 /* the photo is hidden by clip-path, so its container is what gets watched */
 var ph=d.querySelector('.kr-photo');if(ph){ph.classList.add('kr-v');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){ph.classList.add('is-in');o.disconnect();}},{threshold:.08}).observe(ph.parentNode);}
 all('.kr-pic').forEach(function(p){p.classList.add('kr-v');});
